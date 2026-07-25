@@ -1,15 +1,15 @@
 from settings import *
 
 class Player(pygame.sprite.Sprite):
-    def __init__(self, group: pygame.sprite.Group, collision_sprites: pygame.sprite.Group):
+    def __init__(self, pos: tuple[float, float], group: pygame.sprite.Group, collision_sprites: pygame.sprite.Group):
         super().__init__(group)
         self.image: pygame.Surface = pygame.image.load(join("images", "player", "down", "0.png")).convert_alpha()
-        self.rect: pygame.FRect = self.image.get_frect(center = (WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2))
-        self.hitbox_rect: pygame.FRect = self.rect.inflate(-60, 0)
+        self.rect: pygame.FRect = self.image.get_frect(center = pos)
+        self.hitbox_rect: pygame.FRect = self.rect.inflate(-60, -90)
 
         # movement
         self.direction: pygame.math.Vector2 = pygame.math.Vector2(0, 0)
-        self.speed: int = 300
+        self.speed: int = 500
 
         # collision
         self.collision_sprites: pygame.sprite.Group = collision_sprites

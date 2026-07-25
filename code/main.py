@@ -1,6 +1,9 @@
 from settings import *
 from player import Player
 from sprites import *
+from pytmx import TiledMap
+from pytmx.util_pygame import load_pygame
+from groups import AllSprites
 
 import random
 
@@ -13,15 +16,31 @@ class Game:
         self.running: bool = True
 
         # groups
-        self.all_sprites: pygame.sprite.Group = pygame.sprite.Group()
+        self.all_sprites: AllSprites = AllSprites()
         self.collision_sprites: pygame.sprite.Group = pygame.sprite.Group()
 
+        self.setup()
+
         # sprites
-        self.player: Player = Player(self.all_sprites, self.collision_sprites)
-        for _ in range(6):
-            x, y = random.randint(0, WINDOW_WIDTH), random.randint(0, WINDOW_HEIGHT)
-            w, h = random.randint(60, 100), random.randint(50, 100)
-            CollisionSprite((x, y), (w, h), (self.all_sprites, self.collision_sprites))
+
+
+
+    def setup(self):
+        map: TiledMap = load_pygame(join("data", "maps", "world.tmx"))
+        for x, y, image in map.get_layer_by_name("Ground").tiles():
+            Sprite((x * TILE_SIZE, y * TILE_SIZE), image, (self.all_sprites,))
+
+        for obj in map.get_layer_by_name("Collisions"):
+            CollisionSprite((obj.x, obj.y), pygame.Surface(size=(obj.width, obj.height)), (self.collision_sprites,))
+
+
+        for obj in map.get_layer_by_name("Objects"):
+            CollisionSprite((obj.x, obj.y), obj.image, (self.all_sprites, self.collision_sprites))
+
+        for obj in map.get_layer_by_name("Entities"):
+            if obj.name == "Player":
+                self.player: Player = Player((obj.x, obj.y), self.all_sprites, self.collision_sprites)
+
 
     def run(self):
         while self.running:
@@ -37,7 +56,7 @@ class Game:
 
             # draw
             self.display_surface.fill("black")
-            self.all_sprites.draw(self.display_surface)
+            self.all_sprites.draw(self.player.rect.center)
             pygame.display.update()
 
         pygame.quit()

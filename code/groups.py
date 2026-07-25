@@ -1,0 +1,19 @@
+from settings import *
+from sprites import *
+
+class AllSprites(pygame.sprite.Group):
+    def __init__(self):
+        super().__init__()
+        self.display_surface: pygame.Surface = pygame.display.get_surface()
+        self.offset: pygame.Vector2 = pygame.Vector2(0, 0)
+
+    def draw(self, target_pos: pygame.math.Vector2) -> None:
+        self.offset.x = -(target_pos[0] - WINDOW_WIDTH / 2)
+        self.offset.y = -(target_pos[1] - WINDOW_HEIGHT / 2)
+
+        ground_sprite: list[Sprite] = [sprite for sprite in self if hasattr(sprite, 'ground')]
+        object_sprite: list[CollisionSprite] = [sprite for sprite in self if not hasattr(sprite, 'ground')]
+
+        for layer in [ground_sprite, object_sprite]:
+            for sprite in sorted(layer, key=lambda sprite: sprite.rect.centery):
+                self.display_surface.blit(sprite.image, sprite.rect.topleft + self.offset)
