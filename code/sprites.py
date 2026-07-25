@@ -57,8 +57,8 @@ class Gun(pygame.sprite.Sprite):
         self.rect.center = self.player.rect.center + self.player_direction * self.distance
 
     def input(self):
-        just_pressed_mouse_button: tuple = pygame.mouse.get_just_pressed()
-        if just_pressed_mouse_button[0] and self.can_shoot:
+        pressed_mouse_button: tuple = pygame.mouse.get_pressed()
+        if pressed_mouse_button[0] and self.can_shoot:
             pos: pygame.math.Vector2 = self.rect.center + self.player_direction * 50
             Bullet(pos, self.player_direction, self.groups() + [self.bullet_group])
             self.shoot_sound.play()

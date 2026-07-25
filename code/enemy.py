@@ -15,7 +15,10 @@ class Enemy(pygame.sprite.Sprite):
         self.player: Player = player
 
         # movement
-        self.speed: int = 350
+        self.speed: int = 250
+
+        self.death_time: int = 0
+        self.death_duration: int = 400 # ms
 
 
     def move(self, dt: float):
@@ -45,7 +48,22 @@ class Enemy(pygame.sprite.Sprite):
         self.frame_index += 5 * dt
         self.image = self.frames[int(self.frame_index) % len(self.frames)]
 
+    def destroy(self):
+        # timer
+        self.death_time = pygame.time.get_ticks()
+        # changing the image
+        mask: pygame.mask.Mask = pygame.mask.from_surface(self.frames[0])
+        surf: pygame.Surface = mask.to_surface(setcolor="white", unsetcolor="black")
+        surf.set_colorkey("black")
+        self.image = surf
+
+    def death_timer(self):
+        if pygame.time.get_ticks() - self.death_time >= self.death_duration:
+            self.kill()
 
     def update(self, dt: float):
-        self.move(dt)
-        self.animate(dt)
+        if self.death_time == 0:
+            self.move(dt)
+            self.animate(dt)
+        else:
+            self.death_timer()

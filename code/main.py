@@ -71,10 +71,18 @@ class Game:
         Enemy(self.enemy_surfaces[random.choice(list(self.enemy_surfaces.keys()))], random.choice(self.enemy_spawn_pos), self.player, (self.all_sprites, self.enemy_sprites), self.collision_sprites)
 
     def bullet_enemy_hit(self):
-        for bullet in self.bullet_sprites:
-            if pygame.sprite.spritecollide(bullet, self.enemy_sprites, True):
-                self.impact_sound.play()
-                bullet.kill()
+        if self.bullet_sprites:
+            for bullet in self.bullet_sprites:
+                collide_enemy: list[Enemy] = pygame.sprite.spritecollide(bullet, self.enemy_sprites, False, pygame.sprite.collide_mask)
+                if collide_enemy:
+                    for sprite in collide_enemy:
+                        sprite.destroy()
+                        self.impact_sound.play()
+                    bullet.kill()
+
+    def player_collision(self):
+        if pygame.sprite.spritecollide(self.player, self.enemy_sprites, False, pygame.sprite.collide_mask):
+            self.running = False
 
     def run(self):
         while self.running:
@@ -91,6 +99,7 @@ class Game:
             self.all_sprites.update(dt)
 
             self.bullet_enemy_hit()
+            self.player_collision()
 
             # draw
             self.display_surface.fill("black")
