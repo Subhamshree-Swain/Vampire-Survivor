@@ -23,13 +23,13 @@ class Player(pygame.sprite.Sprite):
             for dir, _, filenames in walk(join("images", "player", state)):
                 for file in sorted(filenames, key=lambda name: int(name.split('.')[0])):
                     full_file_path: str = join(dir, file)
-                    surf: pygame.Surface = pygame.image.load(full_file_path)
+                    surf: pygame.Surface = pygame.image.load(full_file_path).convert_alpha()
                     self.frames[state].append(surf)
 
     def input(self):
         keys: pygame.key.ScancodeWrapper = pygame.key.get_pressed()
-        self.direction.x = int(keys[pygame.K_RIGHT] | keys[pygame.K_d]) - int(keys[pygame.K_LEFT] | keys[pygame.K_a])
-        self.direction.y = int(keys[pygame.K_DOWN] | keys[pygame.K_s]) - int(keys[pygame.K_UP] | keys[pygame.K_w])
+        self.direction.x = int(keys[pygame.K_RIGHT] or keys[pygame.K_d]) - int(keys[pygame.K_LEFT] or keys[pygame.K_a])
+        self.direction.y = int(keys[pygame.K_DOWN] or keys[pygame.K_s]) - int(keys[pygame.K_UP] or keys[pygame.K_w])
 
     def move(self, dt: float):
         self.direction = self.direction.normalize() if self.direction else self.direction

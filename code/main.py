@@ -18,6 +18,7 @@ class Game:
         # groups
         self.all_sprites: AllSprites = AllSprites()
         self.collision_sprites: pygame.sprite.Group = pygame.sprite.Group()
+        self.bullet_sprites: pygame.sprite.Group = pygame.sprite.Group()
 
         self.setup()
 
@@ -36,6 +37,10 @@ class Game:
         for obj in map.get_layer_by_name("Entities"):
             if obj.name == "Player":
                 self.player: Player = Player((obj.x, obj.y), self.all_sprites, self.collision_sprites)
+
+
+        self.gun: Gun = Gun(self.player, (self.all_sprites,), self.bullet_sprites)
+
 
     def run(self):
         while self.running:
