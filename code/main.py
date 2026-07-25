@@ -21,10 +21,6 @@ class Game:
 
         self.setup()
 
-        # sprites
-
-
-
     def setup(self):
         map: TiledMap = load_pygame(join("data", "maps", "world.tmx"))
         for x, y, image in map.get_layer_by_name("Ground").tiles():
@@ -40,7 +36,6 @@ class Game:
         for obj in map.get_layer_by_name("Entities"):
             if obj.name == "Player":
                 self.player: Player = Player((obj.x, obj.y), self.all_sprites, self.collision_sprites)
-
 
     def run(self):
         while self.running:
