@@ -15,7 +15,7 @@ class Enemy(pygame.sprite.Sprite):
         self.player: Player = player
 
         # movement
-        self.speed: int = 400
+        self.speed: int = 350
 
 
     def move(self, dt: float):

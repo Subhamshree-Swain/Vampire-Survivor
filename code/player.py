@@ -11,7 +11,7 @@ class Player(pygame.sprite.Sprite):
 
         # movement
         self.direction: pygame.math.Vector2 = pygame.math.Vector2(0, 0)
-        self.speed: int = 500
+        self.speed: int = 600
 
         # collision
         self.collision_sprites: pygame.sprite.Group = collision_sprites

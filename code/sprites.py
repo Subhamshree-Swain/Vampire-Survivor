@@ -32,12 +32,14 @@ class Gun(pygame.sprite.Sprite):
         self.can_shoot: bool = True
         self.bullet_cooldown: int = 100 # ms
         self.bullet_group: pygame.sprite.Group = bullet_group
+        self.shoot_sound: pygame.mixer.Sound = pygame.mixer.Sound(join("audio", "shoot.wav"))
+
 
     def get_direction(self):
         mouse_pos: pygame.math.Vector2 = pygame.math.Vector2(pygame.mouse.get_pos())
         player_pos: pygame.math.Vector2 = pygame.math.Vector2(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2)
 
-        self.player_direction = (mouse_pos - player_pos).normalize()
+        self.player_direction = (mouse_pos - player_pos).normalize() if (mouse_pos - player_pos) else self.player_direction
 
     def rotate_gun(self):
         angle: float = degrees(atan2(self.player_direction.x, self.player_direction.y)) - 90
@@ -59,6 +61,7 @@ class Gun(pygame.sprite.Sprite):
         if just_pressed_mouse_button[0] and self.can_shoot:
             pos: pygame.math.Vector2 = self.rect.center + self.player_direction * 50
             Bullet(pos, self.player_direction, self.groups() + [self.bullet_group])
+            self.shoot_sound.play()
             self.can_shoot = False
             self.bullet_shoot_time: int = pygame.time.get_ticks()
 
